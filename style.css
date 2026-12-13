@@ -48,3 +48,75 @@
 .gallery-caption .status-dot{width:6px;height:6px;flex:0 0 6px}
 @media(max-width:760px){.project-gallery{min-height:0;padding:15px}.screenshot-grid{height:245px;gap:7px}.gallery-caption{font-size:7px}}
 @media(max-width:390px){.screenshot-grid{height:215px}}
+
+
+/* Mobile refinement: clearer scale, tighter section rhythm, uncropped app preview */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 76px; }
+  body { font-size: 15px; }
+  .section-wrap { padding-left: 22px; padding-right: 22px; }
+  .content-section { padding-top: 58px; padding-bottom: 22px; }
+  .section-heading-row {
+    display: block;
+    margin: 14px 0 24px;
+  }
+  .section-heading-row h2 {
+    font-size: clamp(35px, 8.4vw, 46px);
+    letter-spacing: -1.8px;
+    line-height: 1.14;
+  }
+  .section-side-note {
+    margin: 10px 0 0;
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .about-grid { gap: 12px; }
+  .about-card { padding: 24px; }
+  .quote-card {
+    min-height: 0;
+    padding: 27px 25px;
+  }
+  .quote-card p {
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 12px 0 20px;
+  }
+  #work.content-section { padding-top: 48px; }
+  .project-card { min-width: 0; }
+  .project-gallery {
+    min-height: 0;
+    padding: 15px;
+  }
+  .screenshot-grid {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .screenshot-grid a { aspect-ratio: 3 / 4; }
+  .screenshot-grid .screenshot-main {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 9 / 14;
+    max-height: 440px;
+  }
+  .screenshot-grid img { object-fit: cover; object-position: top center; }
+  .screenshot-grid .screenshot-main img {
+    object-fit: contain;
+    object-position: center top;
+  }
+  .gallery-caption { margin-top: 12px; font-size: 8px; }
+  .project-info { padding: 25px 23px; }
+  .project-info > p { font-size: 13px; line-height: 1.8; }
+  .tag-list span { font-size: 10px; }
+  .text-link { font-size: 12px; }
+}
+
+@media (max-width: 390px) {
+  .section-wrap { padding-left: 19px; padding-right: 19px; }
+  .content-section { padding-top: 50px; }
+  #work.content-section { padding-top: 42px; }
+  .screenshot-grid .screenshot-main { max-height: 400px; }
+}
