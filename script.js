@@ -72,3 +72,26 @@ document.querySelectorAll('[data-github-repo]').forEach(async (card) => {
     if (stars) stars.textContent = '★ Public repository';
   }
 });
+
+
+// Check the same-origin Study Shelf page and read its current tool count.
+(async function checkStudyShelfConnection(){
+  const state=document.getElementById('study-live-state');
+  const count=document.getElementById('study-tool-count');
+  const note=document.getElementById('study-live-note');
+  if(!state||!count||!note)return;
+  try{
+    const response=await fetch('/study-self-/',{cache:'no-store',headers:{Accept:'text/html'}});
+    if(!response.ok)throw new Error('Study Shelf page unavailable');
+    const page=await response.text();
+    const doc=new DOMParser().parseFromString(page,'text/html');
+    const toolLabel=doc.querySelector('#ssBtnAllTools span');
+    const match=toolLabel&&toolLabel.textContent.match(/(\d+)/);
+    if(match)count.textContent=match[1];
+    state.textContent='ONLINE';
+    note.textContent='Live check successful · Study Shelf is reachable.';
+  }catch(error){
+    state.textContent='UNAVAILABLE';
+    note.textContent='Live check could not connect right now. You can still open Study Shelf directly.';
+  }
+})();
