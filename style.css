@@ -334,3 +334,26 @@
 .contact-submit{margin-top:9px;width:100%;border:0;cursor:not-allowed;opacity:.55}
 .contact-setup-note{margin:3px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
 @media(max-width:760px){.contact-form-panel{grid-template-columns:1fr;gap:24px}.contact-form-panel .contact-copy h2{font-size:clamp(36px,9vw,47px)}.contact-side-inline{max-width:none;margin-top:20px}.contact-form{padding:20px}}
+
+
+/* GitHub repository spotlight */
+.github-section{padding-top:82px}
+.github-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:-12px 0 18px}
+.github-intro>div{display:flex;align-items:center;gap:9px;color:var(--cyan);font:8px var(--mono);letter-spacing:1.2px}
+.github-live-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.github-intro p{max-width:470px;margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.github-repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.github-repo-card{padding:25px;min-width:0;transition:transform .2s,border-color .2s}
+.github-repo-card:hover{transform:translateY(-3px);border-color:rgba(100,228,232,.4)}
+.github-repo-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.github-repo-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(100,228,232,.25);border-radius:6px;color:var(--cyan);font:15px var(--mono)}
+.github-repo-type{color:var(--cyan);font:8px var(--mono);letter-spacing:1.1px}
+.github-repo-card h3{margin:20px 0 9px;font-size:19px}
+.github-repo-card>p{min-height:46px;margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+.github-repo-meta{display:flex;gap:16px;flex-wrap:wrap;margin:19px 0;color:#b5c6dd;font:9px var(--mono)}
+.github-repo-card .text-link{display:inline-block;margin-top:4px}
+.github-profile-link{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:18px;padding:17px 0;border-top:1px solid var(--line)}
+.github-profile-link>span{color:var(--muted);font:8px var(--mono);letter-spacing:1.2px}
+.github-profile-link .button{min-height:42px}
+@media(max-width:760px){.github-section{padding-top:58px}.github-intro{align-items:flex-start;flex-direction:column;gap:9px}.github-repos{grid-template-columns:1fr}.github-repo-card{padding:22px}.github-profile-link{align-items:stretch;flex-direction:column}.github-profile-link .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.github-repo-card{transition:none}.github-repo-card:hover{transform:none}}
