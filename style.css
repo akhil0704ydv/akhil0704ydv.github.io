@@ -36,3 +36,15 @@
 @keyframes spin-reverse{to{transform:rotate(-360deg)}}
 @media(max-width:760px){.reactor-stage{max-width:390px;margin:auto}.reactor-node.node-a{left:23%}.node-b{right:19%}.coordinate-top{right:0}.coordinate-bottom{left:0}}
 @media(prefers-reduced-motion:reduce){.reactor-core:before,.reactor-core:after,.reactor-core span,.reactor-ring-secondary{animation:none}.reactor-stage{transition:none}}
+
+/* Study Shelf showcase: genuine app screenshots */
+.project-gallery{padding:18px;background:radial-gradient(ellipse at 50% 35%,rgba(39,115,160,.2),transparent 68%),#0b1220}
+.screenshot-grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:9px;height:260px;margin-top:16px}
+.screenshot-grid a{display:block;min-width:0;min-height:0;overflow:hidden;border:1px solid rgba(105,169,255,.2);border-radius:5px;background:#070d18;transition:border-color .2s,transform .2s}
+.screenshot-grid a:hover{border-color:rgba(100,228,232,.7);transform:translateY(-2px)}
+.screenshot-grid .screenshot-main{grid-row:1 / 3}
+.screenshot-grid img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.gallery-caption{display:flex;align-items:center;gap:9px;margin-top:13px;font:8px var(--mono);letter-spacing:1.2px;color:var(--muted)}
+.gallery-caption .status-dot{width:6px;height:6px;flex:0 0 6px}
+@media(max-width:760px){.project-gallery{min-height:0;padding:15px}.screenshot-grid{height:245px;gap:7px}.gallery-caption{font-size:7px}}
+@media(max-width:390px){.screenshot-grid{height:215px}}
