@@ -357,3 +357,36 @@
 .github-profile-link .button{min-height:42px}
 @media(max-width:760px){.github-section{padding-top:58px}.github-intro{align-items:flex-start;flex-direction:column;gap:9px}.github-repos{grid-template-columns:1fr}.github-repo-card{padding:22px}.github-profile-link{align-items:stretch;flex-direction:column}.github-profile-link .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.github-repo-card{transition:none}.github-repo-card:hover{transform:none}}
+
+
+/* Equal 2x2 Study Shelf screenshot gallery */
+.screenshot-grid {
+  height: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.screenshot-grid a,
+.screenshot-grid .screenshot-main {
+  grid-column: auto;
+  grid-row: auto;
+  aspect-ratio: 3 / 4;
+  max-height: none;
+}
+.screenshot-grid img,
+.screenshot-grid .screenshot-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 760px) {
+  .screenshot-grid {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .screenshot-grid a,
+  .screenshot-grid .screenshot-main { aspect-ratio: 3 / 4; max-height: none; }
+}
