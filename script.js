@@ -53,3 +53,22 @@ if (reactorVisual && reactorStage && window.matchMedia('(hover: hover) and (poin
     reactorStage.style.setProperty('--reactor-tilt-y', '0deg');
   });
 }
+
+
+// Public GitHub repository details. Static cards remain useful if the API is unavailable.
+document.querySelectorAll('[data-github-repo]').forEach(async (card) => {
+  const repoName = card.dataset.githubRepo;
+  const stars = card.querySelector('.repo-stars');
+  const language = card.querySelector('.repo-language');
+  try {
+    const response = await fetch('https://api.github.com/repos/akhil0704ydv/' + encodeURIComponent(repoName), {
+      headers: { Accept: 'application/vnd.github+json' }
+    });
+    if (!response.ok) throw new Error('GitHub API unavailable');
+    const data = await response.json();
+    if (stars) stars.textContent = '★ ' + data.stargazers_count + ' stars';
+    if (language) language.textContent = data.language || 'Multiple languages';
+  } catch {
+    if (stars) stars.textContent = '★ Public repository';
+  }
+});
