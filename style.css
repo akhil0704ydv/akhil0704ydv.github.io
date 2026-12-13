@@ -12,3 +12,27 @@
 .reveal-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:760px){.hero-name{font-size:clamp(39px,10vw,58px);letter-spacing:-2.5px}}
 @media(prefers-reduced-motion:reduce){.reveal-ready .reveal{opacity:1;transform:none;transition:none}}
+
+
+/* Signature reactor: layered energy core and restrained orbital detail */
+.hero-visual{perspective:900px}
+.reactor-stage{width:100%;height:100%;display:grid;place-items:center;position:relative;transform:rotateX(var(--reactor-tilt-x,0deg)) rotateY(var(--reactor-tilt-y,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
+.reactor{z-index:2;transition:box-shadow .35s ease,border-color .35s ease}
+.reactor:before{border-width:1px;box-shadow:0 0 18px rgba(105,169,255,.08)}
+.reactor:after{box-shadow:inset 0 0 22px rgba(100,228,232,.08)}
+.reactor-core{position:relative;display:grid;place-items:center;z-index:1}
+.reactor-core:before,.reactor-core:after{content:"";position:absolute;inset:-13px;border:1px solid rgba(100,228,232,.36);border-radius:50%;animation:core-pulse 3.8s ease-out infinite}
+.reactor-core:after{inset:-25px;animation-delay:1.9s}
+.reactor-core span{width:13px;height:13px;border-radius:50%;background:#f0ffff;box-shadow:0 0 14px 5px rgba(119,239,242,.7),0 0 38px 12px rgba(61,171,221,.38);animation:core-breathe 3s ease-in-out infinite}
+.reactor-ring-secondary{width:145px;height:145px;border-style:solid;border-color:rgba(100,228,232,.2);border-left-color:transparent;border-right-color:transparent;animation:spin-reverse 17s linear infinite}
+.reactor-stage:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(43,153,194,.11),transparent 68%);filter:blur(8px);z-index:0}
+.reactor-node{position:absolute;width:7px;height:7px;border-radius:50%;background:#a7ffff;box-shadow:0 0 12px 3px rgba(100,228,232,.55);z-index:3}
+.node-a{top:26%;left:29%}.node-b{right:24%;top:38%;width:4px;height:4px}.node-c{bottom:24%;left:36%;width:5px;height:5px}
+.hero-visual:hover .reactor{border-color:rgba(100,228,232,.58);box-shadow:0 0 90px rgba(44,147,205,.22),inset 0 0 45px rgba(44,147,205,.16)}
+.hero-visual:hover .reactor-core span{box-shadow:0 0 20px 7px rgba(119,239,242,.85),0 0 48px 16px rgba(61,171,221,.48)}
+.visual-coordinate{font-size:8px;letter-spacing:1.2px}
+@keyframes core-pulse{0%{transform:scale(.72);opacity:.7}85%,100%{transform:scale(1.55);opacity:0}}
+@keyframes core-breathe{0%,100%{transform:scale(.88);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+@keyframes spin-reverse{to{transform:rotate(-360deg)}}
+@media(max-width:760px){.reactor-stage{max-width:390px;margin:auto}.reactor-node.node-a{left:23%}.node-b{right:19%}.coordinate-top{right:0}.coordinate-bottom{left:0}}
+@media(prefers-reduced-motion:reduce){.reactor-core:before,.reactor-core:after,.reactor-core span,.reactor-ring-secondary{animation:none}.reactor-stage{transition:none}}
