@@ -34,3 +34,22 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   }, { threshold: 0.12 });
   revealTargets.forEach((element) => revealObserver.observe(element));
 }
+
+
+// Gentle pointer parallax on larger screens; no motion required on touch devices.
+const reactorVisual = document.querySelector('.hero-visual');
+const reactorStage = document.querySelector('.reactor-stage');
+if (reactorVisual && reactorStage && window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  reactorVisual.addEventListener('pointermove', (event) => {
+    const bounds = reactorVisual.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    reactorStage.style.setProperty('--reactor-tilt-x', (y * -5).toFixed(2) + 'deg');
+    reactorStage.style.setProperty('--reactor-tilt-y', (x * 5).toFixed(2) + 'deg');
+  });
+  reactorVisual.addEventListener('pointerleave', () => {
+    reactorStage.style.setProperty('--reactor-tilt-x', '0deg');
+    reactorStage.style.setProperty('--reactor-tilt-y', '0deg');
+  });
+}
