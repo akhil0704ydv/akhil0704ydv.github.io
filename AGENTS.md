@@ -1,15 +1,21 @@
 # Project instructions
 
-This repo includes seven lightweight, project-local UI/UX skill entrypoints in `.agents/skills/`, adapted for this project from the UI UX Pro Max skill collection. Read the relevant skill before changing visuals.
+Use the project-local UI/UX skill guides in `.agents/skills/` before design or interaction changes. They are lightweight project adaptations of the UI UX Pro Max skill collection, not the full upstream CLI/data package.
 
-## Non-negotiable brand constraints
-- Preserve the AKHIL YADAV identity and futuristic navy/cyan visual language.
-- Keep the Arc Reactor hero, existing project storytelling, and current screenshot gallery layout.
-- Preserve GitHub, LinkedIn, Study Shelf, and contact destinations and working form behavior.
-- Do not invent credentials, testimonials, employment, metrics, or project capabilities.
+## Current approved direction: Stark Tactical
+- Follow `design-system/MASTER.md`: restrained aerospace/mission-console styling, near-black surfaces, precise borders, Inter and JetBrains Mono, with limited ice-blue, gold and red accents.
+- Keep the Arc Reactor as an original portfolio motif, but avoid copied Marvel logos, character art, franchise marks, or unsupported Stark Industries affiliation.
+- Prefer sharp, compact, information-dense dossier layouts over bubbly cards, neon effects, heavy glassmorphism, fake metrics, or filler copy.
 
-## UX quality gate
-- Mobile first; no clipped content or horizontal overflow.
+## Preserve
+- AKHIL YADAV identity and truthful student-developer voice.
+- Existing project descriptions, 2×2 Study Shelf screenshot gallery, Study Shelf live link and repository, GitHub and LinkedIn destinations, contact form endpoint and behavior.
+- Existing DOM IDs and JavaScript hooks, including mobile navigation, GitHub repository cards, Study Shelf live status, and contact form fields.
+- Vanilla HTML/CSS/JS stack; no framework or dependency for cosmetic changes.
+
+## Quality gate
+- Mobile first; no horizontal overflow, clipping, or overlapping content.
 - Touch targets at least 44×44px where practical.
-- Visible keyboard focus, reduced-motion support, and readable contrast.
-- Test mobile menu, section navigation, project links, contact form feedback, and external destinations after relevant changes.
+- Visible keyboard focus, readable contrast, semantic HTML, and reduced-motion support.
+- Test mobile navigation, section anchors, project links, Study Shelf status, contact form states, and screenshot gallery after relevant changes.
+- Do not claim browser/device testing unless it was actually performed.
