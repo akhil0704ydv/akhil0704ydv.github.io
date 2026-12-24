@@ -1213,3 +1213,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:900px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.skills-grid{grid-template-columns:1fr 1fr;gap:12px}.skill-group-items{gap:8px}}
 @media(max-width:380px){.skills-grid{grid-template-columns:1fr}}
+
+/* Keep the interface technical, not decorative */
+.ambient,.collaboration-orbit{display:none!important}
+.hud-readout-left,.hud-readout-right{max-width:120px}
+.hud-readout-left b,.hud-readout-right b{font-size:8px;white-space:nowrap}
+@media(max-width:600px){.hud-readout-left,.hud-readout-right{max-width:104px}.hud-readout-left b,.hud-readout-right b{font-size:7px}}
