@@ -7,6 +7,11 @@ if (menuButton && navigation) {
     menuButton.setAttribute('aria-expanded', String(!isOpen));
     menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
     navigation.classList.toggle('open', !isOpen);
+    document.body.classList.toggle('spatial-menu-open', !isOpen);
+    if (!isOpen) {
+      const firstLink = navigation.querySelector('a');
+      if (firstLink) firstLink.focus({ preventScroll: true });
+    }
   });
 
   navigation.querySelectorAll('a').forEach((link) => {
@@ -119,10 +124,6 @@ if (menuButton && navigation) {
     const firstLink = navigation.querySelector('a');
     if (firstLink) firstLink.focus({ preventScroll: true });
   };
-  menuButton.addEventListener('click', () => {
-    if (menuButton.getAttribute('aria-expanded') === 'true') closeSpatialNavigation();
-    else openSpatialNavigation();
-  });
   navigation.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', closeSpatialNavigation);
   });
