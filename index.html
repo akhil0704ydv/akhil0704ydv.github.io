@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261225-stark3">
+  <link rel="stylesheet" href="style.css?v=20261225-stark4">
   <script defer src="script.js"></script>
   <script type="application/ld+json">
   {
@@ -201,10 +201,35 @@
       <div class="journey-note"><span class="status-dot"></span><span>THE PROCESS IS ONGOING</span><strong>Learn. Build. Improve.</strong></div>
     </section>
 
-    <section class="content-section section-wrap" id="skills">
+    <section class="content-section section-wrap" id="skills" aria-labelledby="skills-heading">
       <div class="section-kicker">04 / SKILLS & STACK</div>
-      <div class="section-heading-row"><h2>Learning the <span class="gradient-text">craft.</span></h2><p class="section-side-note">Tools I use and<br>continue to explore.</p></div>
-      <div class="skills-grid"><section class="skill-group" aria-label="LANGUAGES skills"><h3 class="skill-group-title">LANGUAGES</h3><div class="skill-group-items"><div class="skill-item glass-card"><span class="skill-symbol">C</span><div><h3>C Programming</h3><p>Currently learning</p></div><div class="skill-item glass-card"><span class="skill-symbol">Py</span><div><h3>Python</h3><p>Currently learning</p></div></div></section><section class="skill-group" aria-label="WEB skills"><h3 class="skill-group-title">WEB</h3><div class="skill-group-items"><div class="skill-item glass-card"><span class="skill-symbol">⌘</span><div><h3>HTML</h3><p>Structuring the web</p></div><div class="skill-item glass-card"><span class="skill-symbol">✳</span><div><h3>CSS</h3><p>Styles and responsive layouts</p></div><div class="skill-item glass-card"><span class="skill-symbol">JS</span><div><h3>JavaScript</h3><p>Making interfaces interactive</p></div></div></section><section class="skill-group" aria-label="TOOLS skills"><h3 class="skill-group-title">TOOLS</h3><div class="skill-group-items"><div class="skill-item glass-card"><span class="skill-symbol">⑂</span><div><h3>Git & GitHub</h3><p>Version control and projects</p></div></div></section></div>
+      <div class="section-heading-row">
+        <h2 id="skills-heading">Learning the <span class="gradient-text">craft.</span></h2>
+        <p class="section-side-note">Tools I use and<br>continue to explore.</p>
+      </div>
+      <div class="skills-grid">
+        <section class="skill-group" aria-labelledby="skills-languages">
+          <h3 class="skill-group-title" id="skills-languages">01 / LANGUAGES</h3>
+          <ul class="skill-group-items">
+            <li class="skill-item glass-card"><span class="skill-symbol" aria-hidden="true">C</span><div><h4>C Programming</h4><p>Currently learning</p></div></li>
+            <li class="skill-item glass-card"><span class="skill-symbol" aria-hidden="true">Py</span><div><h4>Python</h4><p>Currently learning</p></div></li>
+          </ul>
+        </section>
+        <section class="skill-group" aria-labelledby="skills-web">
+          <h3 class="skill-group-title" id="skills-web">02 / WEB</h3>
+          <ul class="skill-group-items">
+            <li class="skill-item glass-card"><span class="skill-symbol" aria-hidden="true">⌘</span><div><h4>HTML</h4><p>Structuring the web</p></div></li>
+            <li class="skill-item glass-card"><span class="skill-symbol" aria-hidden="true">✳</span><div><h4>CSS</h4><p>Styles and responsive layouts</p></div></li>
+            <li class="skill-item glass-card"><span class="skill-symbol" aria-hidden="true">JS</span><div><h4>JavaScript</h4><p>Making interfaces interactive</p></div></li>
+          </ul>
+        </section>
+        <section class="skill-group" aria-labelledby="skills-tools">
+          <h3 class="skill-group-title" id="skills-tools">03 / TOOLS</h3>
+          <ul class="skill-group-items">
+            <li class="skill-item glass-card"><span class="skill-symbol" aria-hidden="true">⑂</span><div><h4>Git & GitHub</h4><p>Version control and projects</p></div></li>
+          </ul>
+        </section>
+      </div>
       <div class="learning-strip"><span class="learning-pulse"></span><span>CURRENTLY EXPLORING</span><strong>C · Python · AI · Better web experiences</strong></div>
     </section>
 
