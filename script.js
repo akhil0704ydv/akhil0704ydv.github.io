@@ -7,6 +7,11 @@ if (menuButton && navigation) {
     menuButton.setAttribute('aria-expanded', String(!isOpen));
     menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
     navigation.classList.toggle('open', !isOpen);
+    document.body.classList.toggle('spatial-menu-open', !isOpen);
+    if (!isOpen) {
+      const firstLink = navigation.querySelector('a');
+      if (firstLink) firstLink.focus({ preventScroll: true });
+    }
   });
 
   navigation.querySelectorAll('a').forEach((link) => {
@@ -95,3 +100,51 @@ document.querySelectorAll('[data-github-repo]').forEach(async (card) => {
     note.textContent='Live check could not connect right now. You can still open Study Shelf directly.';
   }
 })();
+
+
+// Spatial archive navigation: keep the original section anchors and add
+// predictable keyboard, focus, and touch behaviour to the full-screen node field.
+document.body.classList.add('spatial-navigation-enabled');
+if (menuButton && navigation) {
+  menuButton.setAttribute('aria-haspopup', 'true');
+  menuButton.setAttribute('aria-controls', 'spatial-navigation');
+  navigation.id = 'spatial-navigation';
+  navigation.setAttribute('aria-label', 'Explore portfolio sections');
+  const closeSpatialNavigation = () => {
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
+    navigation.classList.remove('open');
+    document.body.classList.remove('spatial-menu-open');
+  };
+  const openSpatialNavigation = () => {
+    menuButton.setAttribute('aria-expanded', 'true');
+    menuButton.setAttribute('aria-label', 'Close navigation');
+    navigation.classList.add('open');
+    document.body.classList.add('spatial-menu-open');
+    const firstLink = navigation.querySelector('a');
+    if (firstLink) firstLink.focus({ preventScroll: true });
+  };
+  navigation.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeSpatialNavigation);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+      closeSpatialNavigation();
+      menuButton.focus({ preventScroll: true });
+    }
+  });
+  navigation.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const links = [...navigation.querySelectorAll('a')];
+    if (!links.length) return;
+    const first = links[0];
+    const last = links[links.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+}
