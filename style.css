@@ -435,3 +435,9 @@
 .integration-visual-label{position:absolute;color:#b8dce8;text-align:center;font:8px/1.8 var(--mono);letter-spacing:1.2px}
 @media(max-width:760px){.integration-section{padding-top:48px}.integration-panel{min-height:0;padding:27px 22px}.integration-copy h2{font-size:36px}.integration-visual{position:absolute;right:-75px;top:15px;opacity:.28;transform:scale(.8)}.integration-copy{max-width:100%}.integration-actions{align-items:stretch;flex-direction:column}.integration-actions .button{width:100%}.integration-actions .text-link{padding:7px 0}}
 @media(prefers-reduced-motion:reduce){.integration-orbit{transition:none}}
+
+
+/* Accessibility polish: visible keyboard focus and comfortable form controls. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+:where(input:not([type=checkbox]):not([type=radio]),select,textarea){min-height:44px}
+@media(hover:none){.button,.nav-links a{min-height:44px}}
