@@ -707,3 +707,56 @@ body{
  .hero-visual,.project-card,.skill-item,.journey-card{transition:none!important}
  .project-card:hover,.skill-item:hover,.journey-card:hover{transform:none}
 }
+
+
+/* Premium 3D hero — layered glass stage and dimensional Arc Reactor */
+.hero-visual{
+  perspective:1200px;
+  transform-style:preserve-3d;
+  isolation:isolate;
+  border:1px solid rgba(114,240,232,.22);
+  background:
+    radial-gradient(ellipse at 48% 44%,rgba(54,178,205,.19),transparent 48%),
+    linear-gradient(145deg,rgba(19,42,66,.72),rgba(7,14,27,.92) 72%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -35px 70px rgba(0,0,0,.2),0 28px 85px rgba(0,0,0,.34),0 0 55px rgba(58,176,204,.08);
+  transition:transform .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s ease;
+}
+.hero-visual:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.085),transparent 22% 68%,rgba(100,228,232,.045));
+  mix-blend-mode:screen;
+}
+.hero-visual:hover{
+  transform:translateY(-7px) rotateX(1.5deg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 38px 100px rgba(0,0,0,.4),0 0 70px rgba(58,176,204,.13);
+}
+.hero-visual .visual-grid{transform:translateZ(8px);opacity:.8}
+.hero-visual .orbit-outer{transform:translateZ(34px) rotate(-24deg) rotateY(-18deg);border-color:rgba(118,181,255,.34);box-shadow:0 0 24px rgba(105,169,255,.09)}
+.hero-visual .orbit-inner{transform:translateZ(54px) rotate(48deg) rotateX(22deg);border-color:rgba(114,240,232,.42);box-shadow:0 0 25px rgba(114,240,232,.1)}
+.hero-visual .reactor-stage{transform:translateZ(72px) rotateX(13deg) rotateY(-13deg);transform-style:preserve-3d}
+.hero-visual .reactor{
+  transform:translateZ(24px);
+  border-color:rgba(140,250,244,.58);
+  background:radial-gradient(circle at 38% 30%,rgba(220,255,255,.15),rgba(35,134,174,.18) 34%,rgba(5,14,27,.84) 72%);
+  box-shadow:0 22px 50px rgba(0,0,0,.48),0 0 35px rgba(80,220,224,.24),inset 0 3px 12px rgba(255,255,255,.14),inset 0 -15px 30px rgba(0,0,0,.38);
+}
+.hero-visual .reactor:before{transform:translateZ(12px);border-color:rgba(139,202,255,.38);box-shadow:0 0 22px rgba(105,169,255,.13),inset 0 0 18px rgba(100,228,232,.09)}
+.hero-visual .reactor:after{transform:translateZ(22px);border-color:rgba(114,240,232,.3)}
+.hero-visual .reactor-core{transform:translateZ(34px);width:70px;height:70px;background:radial-gradient(circle at 35% 30%,#fff 0,#d5ffff 12%,#70f5ec 28%,#258bbd 56%,rgba(37,139,189,.04) 76%);box-shadow:0 0 18px rgba(213,255,255,.9),0 0 48px rgba(100,228,232,.78),0 0 95px rgba(37,139,189,.38)}
+.hero-visual .reactor-ring{transform:translateZ(44px);border-width:2px;border-color:rgba(142,213,255,.7);box-shadow:0 0 20px rgba(105,169,255,.14)}
+.hero-visual .reactor-ring-secondary{transform:translateZ(12px) rotateX(66deg);border-style:solid;border-color:rgba(114,240,232,.34);box-shadow:0 0 22px rgba(100,228,232,.1)}
+.hero-visual .reactor-label{transform:translateZ(48px);text-shadow:0 0 14px rgba(100,228,232,.3)}
+.hero-visual .reactor-node{transform:translateZ(88px);box-shadow:0 0 10px 3px rgba(114,240,232,.35),0 0 24px rgba(114,240,232,.35)}
+.hero-visual .visual-coordinate{z-index:3;text-shadow:0 1px 12px #07111f}
+.hero-visual .spark{z-index:3;box-shadow:0 0 8px 2px rgba(114,240,232,.4),0 0 22px rgba(114,240,232,.55)}
+@media(max-width:760px){
+  .hero-visual{perspective:900px;transform:none}
+  .hero-visual:hover{transform:none}
+  .hero-visual .reactor-stage{transform:translateZ(42px) rotateX(10deg) rotateY(-10deg)}
+  .hero-visual .orbit-outer{transform:translateZ(22px) rotate(-24deg) rotateY(-14deg)}
+  .hero-visual .orbit-inner{transform:translateZ(34px) rotate(48deg) rotateX(18deg)}
+  .hero-visual .reactor-core{width:58px;height:58px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual,.hero-visual:hover{transition:none;transform:none}
+}
