@@ -148,3 +148,34 @@ if (menuButton && navigation) {
     }
   });
 }
+
+
+// Replace the conventional hero with the actual spatial archive homepage.
+// All original portfolio sections remain intact and are reachable from these nodes.
+const spatialHero = document.querySelector('.hero#home');
+if (spatialHero) {
+  spatialHero.classList.add('spatial-hero');
+  spatialHero.innerHTML = `
+    <div class="spatial-home">
+      <div class="spatial-intro">
+        <div class="spatial-kicker">PERSONAL DIGITAL ARCHIVE / 2026</div>
+        <h1>Explore my<br><span>universe.</span></h1>
+        <p>A map of the things I build, the skills I’m developing, and the ideas I’m exploring. Choose a node to move through my work.</p>
+        <div class="spatial-hint"><i></i> SELECT A NODE TO EXPLORE</div>
+      </div>
+      <div class="spatial-map" aria-label="Interactive portfolio map">
+        <div class="spatial-gridlines" aria-hidden="true"></div>
+        <span class="spatial-connector c1" aria-hidden="true"></span><span class="spatial-connector c2" aria-hidden="true"></span>
+        <span class="spatial-connector c3" aria-hidden="true"></span><span class="spatial-connector c4" aria-hidden="true"></span>
+        <span class="spatial-connector c5" aria-hidden="true"></span><span class="spatial-connector c6" aria-hidden="true"></span>
+        <div class="spatial-core" aria-label="Akhil Yadav digital archive"><strong>AK</strong><small>CORE / 001</small></div>
+        <a class="spatial-node node-about" href="#about"><b>About me</b><span>01 / Profile</span></a>
+        <a class="spatial-node node-work" href="#work"><b>Selected work</b><span>02 / Projects</span></a>
+        <a class="spatial-node node-journey" href="#journey"><b>My journey</b><span>03 / Progress</span></a>
+        <a class="spatial-node node-skills" href="#skills"><b>Skills & tools</b><span>04 / Stack</span></a>
+        <a class="spatial-node node-shelf" href="#study-shelf-status"><b>Study Shelf</b><span>05 / Live project</span></a>
+        <a class="spatial-node node-github" href="#github"><b>GitHub</b><span>06 / Open source</span></a>
+        <a class="spatial-node node-contact" href="#contact"><b>Connect</b><span>07 / Contact</span></a>
+      </div>
+    </div>`;
+}
