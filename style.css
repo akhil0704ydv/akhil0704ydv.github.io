@@ -1358,3 +1358,47 @@ body::after{
 @media(prefers-reduced-motion:reduce){
   body::before,body::after{background-attachment:scroll}
 }
+
+
+/* Spatial archive navigation — immersive, keyboard-accessible section explorer */
+.site-header{position:relative;z-index:60}
+.menu-toggle{display:flex;position:relative;z-index:62;width:48px;height:48px;border:1px solid rgba(100,228,232,.34);border-radius:50%;background:rgba(8,15,27,.78);cursor:pointer;box-shadow:0 0 24px rgba(54,157,190,.08)}
+.menu-toggle span{width:18px}
+.menu-toggle[aria-expanded=true]{border-color:var(--cyan);background:rgba(22,64,83,.8)}
+.nav-links{display:none;position:fixed;inset:0;z-index:55;max-width:none;margin:0;padding:112px max(7vw,24px) 60px;overflow:auto;align-content:center;justify-content:center;grid-template-columns:repeat(3,minmax(0,190px));grid-template-rows:repeat(3,minmax(120px,150px));gap:clamp(12px,3vw,34px);background:radial-gradient(ellipse at 50% 48%,rgba(31,115,145,.18),transparent 48%),linear-gradient(145deg,rgba(5,10,19,.985),rgba(7,17,31,.985));backdrop-filter:blur(22px);color:var(--text)}
+.nav-links.open{display:grid}
+.nav-links:before{content:"AKHIL / DIGITAL ARCHIVE";position:absolute;top:12%;left:50%;transform:translateX(-50%);font:10px var(--mono);letter-spacing:3px;color:var(--cyan);white-space:nowrap}
+.nav-links:after{content:"SELECT A NODE TO EXPLORE  ·  ESC TO CLOSE";position:absolute;bottom:7%;left:50%;transform:translateX(-50%);font:9px var(--mono);letter-spacing:1.8px;color:var(--muted);white-space:nowrap}
+.nav-links a{position:relative;display:flex;min-height:120px;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;border:1px solid rgba(116,174,218,.18);border-radius:8px;background:linear-gradient(145deg,rgba(17,31,49,.78),rgba(9,19,32,.62));font:600 13px var(--font);letter-spacing:.5px;color:var(--text);text-align:center;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+.nav-links a:before{content:"";width:12px;height:12px;border:1px solid var(--cyan);border-radius:50%;box-shadow:0 0 15px rgba(100,228,232,.45);background:rgba(100,228,232,.12);transition:transform .25s,box-shadow .25s}
+.nav-links a:after{content:"";position:absolute;inset:8px;border:1px solid rgba(100,228,232,.06);border-radius:5px;pointer-events:none}
+.nav-links a:hover,.nav-links a:focus-visible{transform:translateY(-5px) scale(1.025);border-color:rgba(100,228,232,.72);background:linear-gradient(145deg,rgba(25,75,94,.85),rgba(10,27,43,.88));box-shadow:0 12px 45px rgba(21,131,158,.14),inset 0 0 25px rgba(100,228,232,.05);color:#fff}
+.nav-links a:hover:before{transform:scale(1.45);box-shadow:0 0 22px rgba(100,228,232,.8)}
+.nav-links .nav-cta{grid-column:2;grid-row:3;min-height:90px;border-color:rgba(105,169,255,.35);color:var(--cyan)}
+.nav-links .nav-cta:before{content:"↗";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font:15px var(--mono)}
+.nav-links a:nth-child(1){grid-column:1;grid-row:1}
+.nav-links a:nth-child(2){grid-column:2;grid-row:1}
+.nav-links a:nth-child(3){grid-column:3;grid-row:1}
+.nav-links a:nth-child(4){grid-column:1;grid-row:2}
+.nav-links a:nth-child(5){grid-column:3;grid-row:2}
+.nav-links a:nth-child(6){grid-column:1;grid-row:3}
+.menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3px) rotate(45deg)}
+.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3px) rotate(-45deg)}
+body.spatial-menu-open{overflow:hidden}
+@media(max-width:760px){
+ .site-header{z-index:60}
+ .menu-toggle{display:flex}
+ .nav-links{padding:100px 22px 76px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(92px,1fr));gap:10px;align-content:center}
+ .nav-links:before{top:7%;font-size:9px;letter-spacing:2px}
+ .nav-links:after{bottom:3%;font-size:7px;letter-spacing:1px}
+ .nav-links a{min-height:90px;padding:12px 8px;font-size:11px;gap:9px}
+ .nav-links a:nth-child(1){grid-column:1;grid-row:1}
+ .nav-links a:nth-child(2){grid-column:2;grid-row:1}
+ .nav-links a:nth-child(3){grid-column:1;grid-row:2}
+ .nav-links a:nth-child(4){grid-column:2;grid-row:2}
+ .nav-links a:nth-child(5){grid-column:1;grid-row:3}
+ .nav-links a:nth-child(6){grid-column:2;grid-row:3}
+ .nav-links .nav-cta{grid-column:1 / -1;grid-row:4;min-height:70px}
+}
+@media(max-width:360px){.nav-links{padding-left:15px;padding-right:15px;gap:8px}.nav-links a{min-height:82px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.nav-links a,.nav-links a:before{transition:none}}
